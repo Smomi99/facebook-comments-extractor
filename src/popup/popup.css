@@ -1,0 +1,398 @@
+/* Facebook Comment Extractor — popup styles
+   Modern, compact, accessible. Uses CSS custom properties for easy theming. */
+
+:root {
+  --fb-blue: #1877f2;
+  --fb-blue-dark: #0b5fcc;
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --text: #1c1e21;
+  --text-muted: #65676b;
+  --border: #dadde1;
+  --danger: #e41e3f;
+  --danger-dark: #b91631;
+  --success: #2e7d32;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 360px;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fb-blue);
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.brand__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brand__subtitle {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Badge */
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--neutral {
+  background: #e4e6eb;
+  color: var(--text-muted);
+}
+
+.badge--ok {
+  background: #e3f1e4;
+  color: var(--success);
+}
+
+.badge--error {
+  background: #fde2e6;
+  color: var(--danger);
+}
+
+/* Panels */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.info-row__label {
+  color: var(--text-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.info-row__value {
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.info-row__value--link {
+  color: var(--fb-blue);
+  text-decoration: none;
+}
+
+.info-row__value--link:hover {
+  text-decoration: underline;
+}
+
+.info-row__value--count {
+  color: var(--fb-blue);
+  font-size: 16px;
+}
+
+/* Fields */
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field__input {
+  width: 96px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  text-align: right;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--fb-blue);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.15);
+}
+
+/* Toggle switches */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.toggle__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle__track {
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ccd0d5;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toggle__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.toggle input:checked + .toggle__track {
+  background: var(--fb-blue);
+}
+
+.toggle input:checked + .toggle__track::after {
+  transform: translateX(18px);
+}
+
+.toggle input:focus-visible + .toggle__track {
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.25);
+}
+
+/* Progress */
+.progress-panel {
+  gap: 8px;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  background: #e4e6eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--fb-blue), #42a5f5);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress__message {
+  font-size: 12px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* Spinner */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(24, 119, 242, 0.25);
+  border-top-color: var(--fb-blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.spinner--hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions--secondary {
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--fb-blue);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--fb-blue-dark);
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+  flex: 0 0 88px;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger-dark);
+}
+
+.btn--ghost {
+  background: #e4e6eb;
+  color: var(--text);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: #d8dade;
+}
+
+/* Toast */
+.toast {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.toast--hidden {
+  display: none;
+}
+
+.toast--info {
+  background: #e7f3ff;
+  color: var(--fb-blue-dark);
+}
+
+.toast--success {
+  background: #e3f1e4;
+  color: var(--success);
+}
+
+.toast--error {
+  background: #fde2e6;
+  color: var(--danger);
+}
+
+/* Footer */
+.footer {
+  margin: 0;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+}

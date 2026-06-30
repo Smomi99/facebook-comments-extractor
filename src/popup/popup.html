@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facebook Comment Extractor</title>
+  </head>
+  <body>
+    <main class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="brand">
+          <span class="brand__logo" aria-hidden="true">f</span>
+          <div class="brand__text">
+            <h1 class="brand__title">Comment Extractor</h1>
+            <p class="brand__subtitle">Public comments • local only</p>
+          </div>
+        </div>
+        <span id="page-badge" class="badge badge--neutral">Checking…</span>
+      </header>
+
+      <!-- Page / post info -->
+      <section class="panel">
+        <div class="info-row">
+          <span class="info-row__label">Status</span>
+          <span id="status-text" class="info-row__value">Initializing…</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">Post URL</span>
+          <a
+            id="post-url"
+            class="info-row__value info-row__value--link"
+            href="#"
+            target="_blank"
+            rel="noreferrer noopener"
+            title="Open post"
+            >—</a
+          >
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">Collected</span>
+          <span id="collected-count" class="info-row__value info-row__value--count"
+            >0</span
+          >
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel">
+        <label class="field" for="max-comments">
+          <span class="field__label">Maximum comments</span>
+          <input
+            id="max-comments"
+            class="field__input"
+            type="number"
+            min="1"
+            max="100000"
+            step="1"
+            value="200"
+          />
+        </label>
+
+        <label class="toggle" for="include-replies">
+          <span class="toggle__label">Include replies</span>
+          <input id="include-replies" type="checkbox" checked />
+          <span class="toggle__track" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle" for="auto-scroll">
+          <span class="toggle__label">Auto-scroll &amp; load more</span>
+          <input id="auto-scroll" type="checkbox" checked />
+          <span class="toggle__track" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <!-- Progress -->
+      <section class="panel progress-panel">
+        <div class="progress">
+          <div id="progress-bar" class="progress__bar" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="spinner" class="spinner spinner--hidden" aria-hidden="true"></span>
+          <span id="progress-message" class="progress__message">Ready.</span>
+        </div>
+      </section>
+
+      <!-- Primary actions -->
+      <section class="actions">
+        <button id="btn-start" class="btn btn--primary" type="button">
+          Start Extraction
+        </button>
+        <button id="btn-stop" class="btn btn--danger" type="button" disabled>
+          Stop
+        </button>
+      </section>
+
+      <!-- Export actions -->
+      <section class="actions actions--secondary">
+        <button id="btn-export-csv" class="btn btn--ghost" type="button" disabled>
+          Export CSV
+        </button>
+        <button id="btn-export-json" class="btn btn--ghost" type="button" disabled>
+          Export JSON
+        </button>
+        <button id="btn-clear" class="btn btn--ghost" type="button" disabled>
+          Clear
+        </button>
+      </section>
+
+      <!-- Toast / notifications -->
+      <div id="toast" class="toast toast--hidden" role="status" aria-live="polite"></div>
+
+      <footer class="footer">
+        <p>
+          For research &amp; analytics. Extracts only publicly visible comments.
+          All processing happens locally.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
